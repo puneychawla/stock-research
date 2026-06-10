@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>30 Beaten-Down Indian Stocks</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Segoe UI', Arial, sans-serif; background: #f7f9f7; color: #1a1a1a; line-height: 1.6; }
+
+  .page-header { background: #fff; border-bottom: 1px solid #e0ebe0; padding: 32px 36px 24px; }
+  .page-header h1 { font-size: 22px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+  .page-header p { font-size: 14px; color: #5a6a5a; }
+  .header-pills { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .hpill { font-size: 12px; padding: 3px 12px; border-radius: 20px; background: #eaf3ea; color: #2d6a2d; border: 1px solid #c0d8c0; }
+  .hpill.warn { background: #fdf3e7; color: #7a4f0d; border-color: #f0d090; }
+
+  .disclaimer { background: #fffbf0; border-left: 3px solid #e8a020; padding: 10px 16px; margin: 16px 36px; border-radius: 0; font-size: 12px; color: #7a5010; }
+
+  .macro-bar { background: #fff; border-bottom: 1px solid #e0ebe0; padding: 16px 36px; display: flex; gap: 24px; flex-wrap: wrap; }
+  .macro-item { }
+  .macro-item .ml { font-size: 11px; color: #8a9a8a; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 2px; }
+  .macro-item .mv { font-size: 15px; font-weight: 600; }
+  .mv.red { color: #c0392b; }
+  .mv.green { color: #27ae60; }
+  .mv.amber { color: #d48000; }
+
+  .main { padding: 24px 36px; }
+
+  .sector-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #6a8a6a; margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 1px solid #ddeedd; }
+
+  .card { background: #fff; border: 1px solid #e0ebe0; border-radius: 10px; padding: 20px 22px; margin-bottom: 12px; }
+  .card:hover { border-color: #b0d0b0; }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .card-left { display: flex; gap: 12px; align-items: flex-start; }
+  .num { width: 28px; height: 28px; border-radius: 6px; background: #eaf3ea; color: #2d6a2d; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .card-title h3 { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+  .ticker-tag { font-size: 11px; font-family: monospace; background: #f0f4f0; color: #4a6a4a; padding: 1px 7px; border-radius: 4px; margin-right: 6px; }
+  .sector-tag { font-size: 11px; color: #8a9a8a; }
+
+  .price-block { text-align: right; flex-shrink: 0; }
+  .price-main { font-size: 17px; font-weight: 600; color: #1a1a1a; }
+  .price-sub { font-size: 12px; color: #c0392b; margin-top: 1px; }
+  .price-sub.neutral { color: #8a9a8a; }
+
+  .meta-row { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 12px; padding: 10px 0; border-top: 1px solid #f0f4f0; border-bottom: 1px solid #f0f4f0; }
+  .meta-cell .ml { font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; color: #9aaa9a; margin-bottom: 2px; }
+  .meta-cell .mv { font-size: 12px; font-weight: 600; }
+  .mv.g { color: #27ae60; }
+  .mv.r { color: #c0392b; }
+  .mv.a { color: #d48000; }
+  .mv.n { color: #4a6a4a; }
+
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .pill { font-size: 11px; padding: 2px 9px; border-radius: 10px; font-weight: 500; }
+  .pill.war { background: #fdecea; color: #a02020; border: 1px solid #f0b0b0; }
+  .pill.gov { background: #fdf3e7; color: #7a4a0a; border: 1px solid #f0c880; }
+  .pill.comp { background: #eaf0fb; color: #1a4a8a; border: 1px solid #b0c8f0; }
+  .pill.macro { background: #f0eafb; color: #4a1a8a; border: 1px solid #c8b0f0; }
+  .pill.cyc { background: #eaf3ea; color: #1a5a1a; border: 1px solid #a0caa0; }
+
+  .section-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; color: #9aaa9a; font-weight: 600; margin-bottom: 5px; }
+
+  .hypothesis { background: #f8fbf8; border-left: 3px solid #a0c8a0; padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 13px; color: #2a3a2a; line-height: 1.65; margin-bottom: 10px; }
+
+  .upside { background: #f0f9f2; border-left: 3px solid #27ae60; padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 13px; color: #1a4a28; line-height: 1.65; margin-bottom: 10px; }
+
+  .cat-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .cat { font-size: 11px; background: #eaf3ea; color: #2d6a2d; border-radius: 4px; padding: 3px 9px; border: 1px solid #c0d8c0; }
+
+  .card-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #f0f4f0; }
+  .conviction { display: flex; align-items: center; gap: 8px; }
+  .conv-lbl { font-size: 11px; color: #9aaa9a; }
+  .conv-dots { display: flex; gap: 3px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #dde8dd; }
+  .dot.on { background: #27ae60; }
+  .dot.on.med { background: #e8a020; }
+
+  .upside-badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; background: #eaf3ea; color: #1a6a1a; border: 1px solid #b0d8b0; }
+  .upside-badge.spec { background: #fdf3e7; color: #7a4a0a; border-color: #f0c880; }
+
+  .tf-badge { font-size: 11px; padding: 2px 9px; border-radius: 10px; border: 1px solid #c0d8c0; color: #4a7a4a; background: #f4fbf4; }
+
+  .risk-note { background: #fdf8f0; border: 1px solid #f0d090; border-radius: 6px; padding: 8px 12px; font-size: 12px; color: #7a5010; margin-top: 8px; }
+
+  .footer { padding: 28px 36px; border-top: 1px solid #e0ebe0; background: #fff; font-size: 12px; color: #8a9a8a; }
+  .footer p { margin-bottom: 6px; }
+
+  @media (max-width: 580px) {
+    .page-header, .main, .macro-bar, .disclaimer { padding-left: 16px; padding-right: 16px; }
+    .card-top { flex-direction: column; }
+    .price-block { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>30 Beaten-Down Indian Stocks — Deep Research Report</h1>
+  <p>High-quality names unfairly punished by war, governance shocks, competition fears, and macro headwinds — June 2026</p>
+  <div class="header-pills">
+    <span class="hpill">30 stocks · 9 sectors</span>
+    <span class="hpill warn">Iran War context</span>
+    <span class="hpill warn">Nifty YTD –8.5%</span>
+    <span class="hpill">Brent crude ~$94–110/bbl</span>
+    <span class="hpill">Ceasefire talks emerging</span>
+  </div>
+</div>
+
+<div class="disclaimer">
+  Disclaimer: This is independent research for informational purposes only — not investment advice. All prices are approximate as of June 2026. Stocks can fall further. Consult a SEBI-registered financial advisor before investing.
+</div>
+
+<div class="macro-bar">
+  <div class="macro-item"><div class="ml">Sensex YTD</div><div class="mv red">–8.5%</div></div>
+  <div class="macro-item"><div class="ml">Crude impact</div><div class="mv red">+35% spike</div></div>
+  <div class="macro-item"><div class="ml">RBI repo rate</div><div class="mv amber">5.25%</div></div>
+  <div class="macro-item"><div class="ml">FII flows</div><div class="mv red">Net sellers</div></div>
+  <div class="macro-item"><div class="ml">India GDP FY27</div><div class="mv amber">6.5–7%</div></div>
+  <div class="macro-item"><div class="ml">Ceasefire signal</div><div class="mv green">Emerging</div></div>
+</div>
+
+<div class="main">
+
+<!-- ── AVIATION ───────────────────────────────────────────── -->
+<div class="sector-label">Aviation</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">01</div>
+      <div class="card-title">
+        <h3>InterGlobe Aviation (IndiGo)</h3>
+        <div><span class="ticker-tag">INDIGO</span><span class="sector-tag">Aviation</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹4,377</div>
+      <div class="price-sub">↓ 30% from 52W high of ₹6,232</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Market cap</div><div class="mv n">₹1.72L Cr</div></div>
+    <div class="meta-cell"><div class="ml">Dom. market share</div><div class="mv g">62–65%</div></div>
+    <div class="meta-cell"><div class="ml">Analyst target</div><div class="mv g">₹4,050–₹6,020</div></div>
+    <div class="meta-cell"><div class="ml">EV/EBITDA FY28</div><div class="mv g">8x (below 9x median)</div></div>
+  </div>
+  <div class="pills">
+    <span class="pill war">Iran war fuel spike</span>
+    <span class="pill cyc">Dec 2025 flight crisis</span>
+    <span class="pill macro">CEO transition</span>
+  </div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">IndiGo is India's only consistently profitable airline, commanding 62–65% domestic market share — a moat no rival has broken. Three events stacked on each other: a December 2025 operational meltdown (mass cancellations + DGCA scrutiny), a CEO transition, then the Iran war spiking ATF costs ~35%. The stock fell from ₹6,232 to ₹3,895. None of these are permanent structural damage. The operational disruptions are resolved, the new CEO is stabilising, and ATF is directly tied to crude — any Iran ceasefire causes fuel costs to collapse within weeks. India air travel is growing 15–17% YoY structurally. Morgan Stanley retains Overweight at 8x FY28 EV/EBITDA, below its 10-year median of 9x.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">A US-Iran ceasefire (already being negotiated) will sharply drop crude → ATF prices follow within weeks. A 15–20% crude fall saves IndiGo ₹800–1,200 Cr per quarter directly. Bull case target ₹6,020 = 37% upside from current levels. H2 FY27 earnings recovery is base case.
+    <div class="cat-row">
+      <span class="cat">Iran ceasefire → ATF cost drop</span>
+      <span class="cat">H2 FY27 earnings recovery</span>
+      <span class="cat">India air travel 15% CAGR</span>
+    </div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">6–18 months</span>
+    <span class="upside-badge">▲ 30–37% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">02</div>
+      <div class="card-title">
+        <h3>SpiceJet</h3>
+        <div><span class="ticker-tag">SPICEJET</span><span class="sector-tag">Aviation — speculative</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹12</div>
+      <div class="price-sub">Deep distress levels</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Risk profile</div><div class="mv r">Very high</div></div>
+    <div class="meta-cell"><div class="ml">Debt</div><div class="mv r">Severe</div></div>
+    <div class="meta-cell"><div class="ml">Timeframe</div><div class="mv a">12–24 months</div></div>
+  </div>
+  <div class="pills"><span class="pill war">Iran war ATF spike</span><span class="pill cyc">Structural distress</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">A pure optionality call. SpiceJet has been in financial distress for years — debt, grounded fleets, legal challenges. The ATF spike took it to penny-stock levels. India needs 3–4 airlines to avoid monopoly; the government and lenders have strong incentive to keep SpiceJet alive. A debt restructuring + rights issue + crude fall could trigger a violent short-covering rally. Not a value play — an optionality play.</div>
+  <div class="risk-note">High risk warning: SpiceJet carries real delisting/bankruptcy risk. Only for investors who can afford to lose the entire capital. Max 0.5–1% of portfolio.</div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on med"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Low</span></div>
+    <span class="tf-badge">12–24 months</span>
+    <span class="upside-badge spec">▲ Speculative</span>
+  </div>
+</div>
+
+<!-- ── ENERGY & OMCs ────────────────────────────────────────── -->
+<div class="sector-label">Energy — OMCs &amp; Upstream</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">03</div>
+      <div class="card-title">
+        <h3>HPCL (Hindustan Petroleum)</h3>
+        <div><span class="ticker-tag">HINDPETRO</span><span class="sector-tag">Oil marketing</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹350–400</div>
+      <div class="price-sub">↓ ~35% from highs on Iran war</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">War impact</div><div class="mv r">Margin squeeze</div></div>
+    <div class="meta-cell"><div class="ml">Recovery signal</div><div class="mv g">Fuel price hikes started</div></div>
+    <div class="meta-cell"><div class="ml">Govt support</div><div class="mv g">Subsidy backstop</div></div>
+  </div>
+  <div class="pills"><span class="pill war">Iran war crude spike</span><span class="pill macro">Retail pricing lag</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">HPCL is India's most retail-heavy OMC — most beaten down in the Iran crude spike. Marketing margins got compressed as retail fuel prices were held below market. The government has since begun multiple rounds of petrol/diesel price hikes (₹2–3/litre each), directly restoring margins. HPCL's Q2 FY24 profit was ₹5,827 Cr — it can swing massively when margins normalise. Nomura's base case shows 26% upside even before crude falls.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Each ₹10/bbl crude fall = ~₹600–800 Cr quarterly uplift in HPCL marketing margins. Post-Iran ceasefire, crude could retrace to $75–80/bbl, unlocking multi-quarter earnings recovery.
+    <div class="cat-row"><span class="cat">Crude fall post-ceasefire</span><span class="cat">Fuel price hike series</span><span class="cat">LPG subsidy compensation</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">3–9 months</span>
+    <span class="upside-badge">▲ 25–40% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">04</div>
+      <div class="card-title">
+        <h3>BPCL (Bharat Petroleum)</h3>
+        <div><span class="ticker-tag">BPCL</span><span class="sector-tag">Oil marketing</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹280–310</div>
+      <div class="price-sub">↓ Significant from FY25 peak</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Nomura rating</div><div class="mv g">Buy — top pick</div></div>
+    <div class="meta-cell"><div class="ml">Nomura target</div><div class="mv g">+26% upside</div></div>
+    <div class="meta-cell"><div class="ml">Refining mix</div><div class="mv g">Better balanced than HPCL</div></div>
+  </div>
+  <div class="pills"><span class="pill war">Iran crude spike</span><span class="pill cyc">Margin compression</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">Nomura named BPCL its top OMC pick with 26% upside even in a high-crude scenario. BPCL's balanced refining-marketing mix hedges against pure crude movements better than HPCL. India's marketing margins on petrol/diesel reached ₹10.3/litre in FY26 Q1 — triple the 5-year average — before the Iran war compressed them. Crude normalisation restores these margins rapidly. BPCL also has an exploration stake in Mozambique LNG for long-term optionality.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Refinery utilisation recovery + retail margin normalisation = earnings mean-reversion. Iran ceasefire scenario: 35–40% upside.
+    <div class="cat-row"><span class="cat">Crude normalisation</span><span class="cat">Refinery margin recovery</span><span class="cat">Mozambique LNG optionality</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">3–9 months</span>
+    <span class="upside-badge">▲ 26–40% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">05</div>
+      <div class="card-title">
+        <h3>Indian Oil Corporation (IOC)</h3>
+        <div><span class="ticker-tag">IOC</span><span class="sector-tag">Oil marketing</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹130–155</div>
+      <div class="price-sub">↓ 20–25% from highs</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Position</div><div class="mv g">India's largest refiner</div></div>
+    <div class="meta-cell"><div class="ml">PE ratio</div><div class="mv g">Low single digits</div></div>
+    <div class="meta-cell"><div class="ml">Govt ownership</div><div class="mv g">GoI majority — backstop</div></div>
+  </div>
+  <div class="pills"><span class="pill war">Iran crude spike</span><span class="pill macro">Marketing margin pressure</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">IOC is India's largest refiner and marketer. Its scale means any margin recovery = massive absolute earnings improvement. Trading at low single-digit P/E at war trough. The government will not let IOC bleed indefinitely — systematic fuel price hikes are restoring margins. IOC's own refining capacity means it captures GRM upside when crude falls. Historically earns ₹14,000–18,000 Cr annually.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Earnings mean-reversion post-ceasefire + high dividend yield at trough prices = compelling risk/reward.
+    <div class="cat-row"><span class="cat">Earnings mean-reversion</span><span class="cat">High dividend yield</span><span class="cat">Crude fall leverage</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">3–9 months</span>
+    <span class="upside-badge">▲ 20–35% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">06</div>
+      <div class="card-title">
+        <h3>Reliance Industries (RIL)</h3>
+        <div><span class="ticker-tag">RELIANCE</span><span class="sector-tag">Conglomerate — energy / telecom / retail</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹1,220–1,263</div>
+      <div class="price-sub">↓ 19% from 52W high of ₹1,611</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">YTD 2026</div><div class="mv r">–16.8%</div></div>
+    <div class="meta-cell"><div class="ml">Analyst target</div><div class="mv g">₹1,500–₹1,700</div></div>
+    <div class="meta-cell"><div class="ml">Potential upside</div><div class="mv g">23–39%</div></div>
+    <div class="meta-cell"><div class="ml">Jio ARPU</div><div class="mv n">₹182 (growing)</div></div>
+  </div>
+  <div class="pills"><span class="pill war">Iran war O2C crush</span><span class="pill macro">Export duty policy shock</span><span class="pill macro">Jio ARPU miss</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">RIL took three simultaneous hits: Iran war pushed crude to $100–110 crushing O2C margins; the government imposed export duties on diesel/ATF as a double-blow; and Jio ARPU grew at 9% YoY vs 15% consensus. The stock is down 17% YTD at ₹1,220 vs consensus ₹1,500–1,700. But this is India's most strategically important company — Jio has 500M+ subscribers and Reliance Retail is India's largest retailer. These long-duration assets don't permanently lose value during a 6-month crude spike.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Iran ceasefire → crude falls → O2C margin recovery → ₹1,500+ repricing. Beyond that, a potential Jio IPO or Retail listing could trigger massive re-rating. Bull case with unlocks: ₹1,900–2,200.
+    <div class="cat-row"><span class="cat">O2C margin recovery</span><span class="cat">Jio ARPU hike potential</span><span class="cat">Retail/Jio listing optionality</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">6–18 months</span>
+    <span class="upside-badge">▲ 23–39% upside</span>
+  </div>
+</div>
+
+<!-- ── AUTOMOBILES ────────────────────────────────────────── -->
+<div class="sector-label">Automobiles</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">07</div>
+      <div class="card-title">
+        <h3>Tata Motors</h3>
+        <div><span class="ticker-tag">TATAMOTORS</span><span class="sector-tag">Autos — EV + JLR</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹620–680</div>
+      <div class="price-sub">↓ 38% from 52W high of ₹1,179</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">52W range</div><div class="mv n">₹605 – ₹1,179</div></div>
+    <div class="meta-cell"><div class="ml">Consensus target</div><div class="mv g">₹750–₹900</div></div>
+    <div class="meta-cell"><div class="ml">PE ratio</div><div class="mv g">~8x — deep value</div></div>
+    <div class="meta-cell"><div class="ml">EV sales FY26</div><div class="mv g">+77% YoY</div></div>
+    <div class="meta-cell"><div class="ml">Analyst ratings</div><div class="mv g">21/21 Strong Buy</div></div>
+  </div>
+  <div class="pills"><span class="pill war">Iran logistics + supply chain</span><span class="pill macro">US 25% auto tariff threat</span><span class="pill cyc">JLR legacy model phase-out</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">Tata Motors is down 38% from peak — staggering for India's EV market leader. JLR faced a cyberattack, legacy model phase-outs, US import tariff threats, and declining China volumes. India CVs slowed on fleet financing challenges. Yet peel back the noise: India EV sales surged 77% in FY26 with Tata at 55–60% share. JLR FY25 was actually record revenue before this downturn. At ₹620 and ~8x P/E — the cheapest it's been in years vs Maruti at 31x, Ashok Leyland at 46x. All 21 analysts rate it Strong Buy.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">JLR volume recovery in H2 FY27 + India EV growth + US tariff resolution + crude fall reducing logistics costs. 21–45% upside to consensus targets at 8x PE.
+    <div class="cat-row"><span class="cat">JLR H2 FY27 recovery</span><span class="cat">India EV 77% momentum</span><span class="cat">US tariff resolution</span><span class="cat">8x PE vs sector 30–46x</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">9–18 months</span>
+    <span class="upside-badge">▲ 21–45% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">08</div>
+      <div class="card-title">
+        <h3>Mahindra &amp; Mahindra</h3>
+        <div><span class="ticker-tag">M&amp;M</span><span class="sector-tag">Autos — SUV + farm</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹2,600–2,800</div>
+      <div class="price-sub neutral">Macro-driven correction</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">SUV waitlist</div><div class="mv g">12+ months on key models</div></div>
+    <div class="meta-cell"><div class="ml">New EVs</div><div class="mv g">BE 6e, XEV 9e launched</div></div>
+    <div class="meta-cell"><div class="ml">Farm equipment</div><div class="mv g">Monsoon FY27 tailwind</div></div>
+  </div>
+  <div class="pills"><span class="pill macro">Iran war macro selloff</span><span class="pill cyc">Near-term demand caution</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">M&M's SUV business has demand running ahead of supply — waitlists for Scorpio N, Thar, XUV 700 stretch 12+ months. The Iran war / macro selloff dragged the stock lower despite zero fundamental deterioration. M&M's farm equipment business directly benefits from good monsoons (FY27 kharif forecast is positive). The new BE 6e and XEV 9e EVs are getting strong reviews and will challenge Tata in premium EVs.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">SUV supply ramp + EV portfolio traction + farm equipment revival = earnings upgrade cycle. Rate cuts reduce vehicle financing costs, pulling forward demand further.
+    <div class="cat-row"><span class="cat">SUV supply normalisation</span><span class="cat">Good monsoon — tractor demand</span><span class="cat">EV portfolio traction</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">6–12 months</span>
+    <span class="upside-badge">▲ 20–30% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">09</div>
+      <div class="card-title">
+        <h3>Eicher Motors (Royal Enfield)</h3>
+        <div><span class="ticker-tag">EICHERMOT</span><span class="sector-tag">Autos — premium bikes</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹4,800–5,200</div>
+      <div class="price-sub neutral">Macro-driven correction</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">RE market</div><div class="mv g">Monopoly in mid-premium bikes</div></div>
+    <div class="meta-cell"><div class="ml">Rate cut</div><div class="mv g">Direct beneficiary</div></div>
+    <div class="meta-cell"><div class="ml">Brokerage</div><div class="mv g">Multiple Buy ratings</div></div>
+  </div>
+  <div class="pills"><span class="pill macro">Macro sentiment drag</span><span class="pill cyc">Consumer caution</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">Royal Enfield has no real competitor in India's ₹1.5–3L motorcycle segment. Eicher's VECV commercial vehicle business adds cyclical upside. The stock corrected with the broader market despite strong demand data. RBI rate cuts directly benefit two-wheeler financing. Eicher's premium positioning lets it take price hikes to offset input cost pressures. Multiple brokerages have identified it as a rate-cut beneficiary.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Rate cuts + demand revival + new international models = consistent earnings growth. RE's brand monopoly justifies premium multiples — market re-rate post-Iran war = significant upside.
+    <div class="cat-row"><span class="cat">RE monopoly — no real competition</span><span class="cat">RBI rate cuts → two-wheeler demand</span><span class="cat">International expansion</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on med"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Medium</span></div>
+    <span class="tf-badge">6–12 months</span>
+    <span class="upside-badge">▲ 20–30% upside</span>
+  </div>
+</div>
+
+<!-- ── IT / TECHNOLOGY ─────────────────────────────────────── -->
+<div class="sector-label">Information Technology</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">10</div>
+      <div class="card-title">
+        <h3>TCS (Tata Consultancy Services)</h3>
+        <div><span class="ticker-tag">TCS</span><span class="sector-tag">IT services — mega cap</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">Near 52W low</div>
+      <div class="price-sub">↓ 33% YTD 2026</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Nifty IT YTD</div><div class="mv r">–24%</div></div>
+    <div class="meta-cell"><div class="ml">TCS YTD</div><div class="mv r">–33%</div></div>
+    <div class="meta-cell"><div class="ml">Cash on books</div><div class="mv g">₹50,000+ Cr</div></div>
+    <div class="meta-cell"><div class="ml">AI threat</div><div class="mv a">Market fears overstated</div></div>
+  </div>
+  <div class="pills"><span class="pill comp">AI disruption fears</span><span class="pill macro">Iran war + US macro slowdown</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">The Nifty IT index is down 24% in 2026 — TCS down 33%. The market is pricing in AI as an existential threat to Indian IT outsourcing. This fear is overcooked. Every major corporate AI rollout requires massive integration, change management, and support — exactly what TCS does. Nvidia CEO Jensen Huang has stated AI creates MORE work for IT services. TCS has ₹50,000+ Cr in cash, consistent dividends + buybacks, and a client roster that doesn't disappear. At 52-week lows, TCS is at valuations that historically precede 30–50% recoveries.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">When AI disruption panic subsides (like cloud panic in 2012–15 which ultimately benefited IT services), TCS re-rates sharply. Wipro's ₹15,000 Cr buyback signals management sees stocks as undervalued.
+    <div class="cat-row"><span class="cat">AI fear overblown</span><span class="cat">Earnings stability intact</span><span class="cat">US IT spend revival</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on med"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Medium</span></div>
+    <span class="tf-badge">9–18 months</span>
+    <span class="upside-badge">▲ 25–40% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">11</div>
+      <div class="card-title">
+        <h3>Infosys</h3>
+        <div><span class="ticker-tag">INFY</span><span class="sector-tag">IT services</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">Near multi-year low</div>
+      <div class="price-sub">↓ 27% YTD 2026</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">YTD 2026</div><div class="mv r">–27%</div></div>
+    <div class="meta-cell"><div class="ml">AI platform</div><div class="mv g">Topaz — built proactively</div></div>
+    <div class="meta-cell"><div class="ml">EBIT margin</div><div class="mv g">Stable 20%+</div></div>
+  </div>
+  <div class="pills"><span class="pill comp">AI disruption fears</span><span class="pill macro">US macro uncertainty</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">Infosys built its Topaz AI platform proactively — positioning itself as an AI enabler, not a victim. Yet the stock is down 27% YTD due to market-wide AI panic. Large deal bookings remain robust, EBIT margins stable at 20%+. The sell-off is sentiment-driven, not fundamental-driven. Infosys trades at historically low PE multiples — asymmetric risk/reward if IT spending recovers.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">A single positive guidance revision or US enterprise spending recovery triggers sharp rally. Infosys has historically re-rated 40–60% from trough in IT recovery cycles.
+    <div class="cat-row"><span class="cat">IT spending US/Europe recovery</span><span class="cat">Topaz AI as revenue driver</span><span class="cat">Large deal conversion</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on med"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Medium</span></div>
+    <span class="tf-badge">9–18 months</span>
+    <span class="upside-badge">▲ 30–50% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">12</div>
+      <div class="card-title">
+        <h3>Wipro</h3>
+        <div><span class="ticker-tag">WIPRO</span><span class="sector-tag">IT services</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹185–195</div>
+      <div class="price-sub">↓ 31% YTD — at 52W low</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">YTD 2026</div><div class="mv r">–31%</div></div>
+    <div class="meta-cell"><div class="ml">Buyback price</div><div class="mv g">₹250 — 30% above market!</div></div>
+    <div class="meta-cell"><div class="ml">Buyback size</div><div class="mv g">₹15,000 Cr</div></div>
+    <div class="meta-cell"><div class="ml">Q4 margin</div><div class="mv g">17.3% — multi-year best</div></div>
+  </div>
+  <div class="pills"><span class="pill comp">AI disruption fears</span><span class="pill macro">Market-wide selloff</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">This is a rare high-conviction signal. Wipro's board launched a ₹15,000 Cr buyback at ₹250/share when the stock trades at ~₹185–195. The board is saying "our stock is worth at least ₹250 — we will buy 30% above market price." Buyback arbitrage creates a hard floor. Meanwhile Q4 FY26 margins at 17.3% are the best in years. Revenue grew 7.7% YoY. The Olam/Mindsprint deal shows AI transformation wins are coming in. The underlying business is actually improving while the stock is at 52-week lows.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Buyback at ₹250 = 30% premium to current price, creating a natural price floor. Buyback completion increases EPS mechanically. If AI fear fades, Wipro re-rates toward ₹280–320. Exceptional risk/reward.
+    <div class="cat-row"><span class="cat">₹15,000 Cr buyback at ₹250 vs ₹185</span><span class="cat">Best margins in years</span><span class="cat">EPS accretion from buyback</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">3–9 months</span>
+    <span class="upside-badge">▲ 30–50% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">13</div>
+      <div class="card-title">
+        <h3>HCL Technologies</h3>
+        <div><span class="ticker-tag">HCLTECH</span><span class="sector-tag">IT services + products</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">Near 52W low</div>
+      <div class="price-sub">↓ 30% YTD 2026</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">YTD 2026</div><div class="mv r">–30%</div></div>
+    <div class="meta-cell"><div class="ml">HCLSoftware</div><div class="mv g">~20% revenue — recurring</div></div>
+    <div class="meta-cell"><div class="ml">ER&amp;D services</div><div class="mv g">Double-digit growth</div></div>
+  </div>
+  <div class="pills"><span class="pill comp">AI disruption fear</span><span class="pill macro">Collateral damage</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">HCL has a unique differentiator: HCLSoftware contributes ~20% of revenue with significantly better margins than pure services — and this product segment actually benefits from AI as clients renew licenses for AI-integrated software. HCL's ER&D (Engineering R&D) services are growing rapidly as global manufacturers digitise. Yet HCL is down 30% in the same AI panic as pure-services firms. This is collateral damage — HCL's business model is partially insulated from the disruption thesis.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">When the market differentiates between "pure services AI victim" and "hybrid product + services model", HCL gets a premium re-rating relative to TCS/Infy.
+    <div class="cat-row"><span class="cat">HCLSoftware recurring moat</span><span class="cat">ER&amp;D double-digit growth</span><span class="cat">AI-enabled product upgrades</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on med"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Medium</span></div>
+    <span class="tf-badge">9–18 months</span>
+    <span class="upside-badge">▲ 25–40% upside</span>
+  </div>
+</div>
+
+<!-- ── BANKING ──────────────────────────────────────────────── -->
+<div class="sector-label">Banking &amp; Financial Services</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">14</div>
+      <div class="card-title">
+        <h3>HDFC Bank</h3>
+        <div><span class="ticker-tag">HDFCBANK</span><span class="sector-tag">Private banking — large cap</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹1,700–1,800</div>
+      <div class="price-sub">↓ ~20% YTD — near multi-year low</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">YTD 2026</div><div class="mv r">–20%</div></div>
+    <div class="meta-cell"><div class="ml">RBI rate cuts</div><div class="mv g">Beneficiary: 50bps cut</div></div>
+    <div class="meta-cell"><div class="ml">HDFC merger</div><div class="mv a">Integration in final stages</div></div>
+    <div class="meta-cell"><div class="ml">Analyst view</div><div class="mv g">Motilal — top bank pick</div></div>
+  </div>
+  <div class="pills"><span class="pill macro">Post-merger NIM drag</span><span class="pill macro">FII selling</span><span class="pill war">Iran macro sentiment</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">HDFC Bank is down 20% YTD on fears about post-merger HDFC NIM compression, FII selling, and forex restrictions. But the HDFC mortgage merger is completing its integration — the NIM drag is transient, not structural. The RBI cut repo 50bps + CRR 100bps, directly benefiting HDFC Bank's funding costs. At current valuations, HDFC Bank trades at a historical discount to its own 10-year average, and it's trading at a discount to ICICI Bank — a fundamental mispricing that should correct.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">NIM recovery as HDFC mortgage book reprices + rate cuts = ROA expansion toward 1.8–2.0%. Re-rating to 3.5–4x book (10-year average) = 50–70% upside over 2–3 years. Near-term 15–25% as NIM narrative improves.
+    <div class="cat-row"><span class="cat">Rate cuts → NIM expansion</span><span class="cat">Merger integration completing</span><span class="cat">Credit growth revival</span><span class="cat">FII return post war</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">9–24 months</span>
+    <span class="upside-badge">▲ 25–50% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">15</div>
+      <div class="card-title">
+        <h3>IndusInd Bank</h3>
+        <div><span class="ticker-tag">INDUSINDBK</span><span class="sector-tag">Private banking — turnaround</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹884–904</div>
+      <div class="price-sub">↓ 50%+ from pre-scandal highs</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">P/B ratio</div><div class="mv g">~0.95x — distressed pricing</div></div>
+    <div class="meta-cell"><div class="ml">Q4 FY26 PAT</div><div class="mv g">+₹594 Cr — back to profit</div></div>
+    <div class="meta-cell"><div class="ml">52W low</div><div class="mv r">₹649 (March 2025 crash)</div></div>
+  </div>
+  <div class="pills"><span class="pill gov">Derivatives scandal 2025</span><span class="pill gov">Whistleblower June 2026</span><span class="pill cyc">MFI NPA stress</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">In March 2025, a ₹2,000 Cr derivatives accounting discrepancy was disclosed — stock crashed 28% in a single day. New CEO Rajiv Anand appointed. The bank returned to profitability in Q4 FY26 (₹594 Cr PAT vs ₹2,329 Cr loss in Q4 FY25, which absorbed the entire one-time hit). Now trading at 0.95x book — distressed bank valuation for a bank that is NOT distressed in its core lending book. 3,000+ branches, 40M+ customers. A fresh whistleblower complaint in June 2026 is a near-term overhang, but the core thesis is: governance is being rebuilt and the one-time hit is fully provisioned.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Clean Q1 FY27 audit + 3–4 quarters of stable profitability = re-rates from 0.95x to 1.5–2.0x book. Analyst targets: ₹1,100–1,200 for 12–18 month horizon = 25–35% upside. Highest risk/reward on this list.
+    <div class="cat-row"><span class="cat">Clean Q1 FY27 audit</span><span class="cat">New CEO credibility build</span><span class="cat">Core lending book intact</span></div>
+  </div>
+  <div class="risk-note">Governance risk: fresh whistleblower complaint June 2026. Regulatory developments could push stock lower. Only for risk-tolerant investors.</div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on med"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Medium</span></div>
+    <span class="tf-badge">12–18 months</span>
+    <span class="upside-badge">▲ 25–50% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">16</div>
+      <div class="card-title">
+        <h3>State Bank of India (SBI)</h3>
+        <div><span class="ticker-tag">SBIN</span><span class="sector-tag">Public sector banking</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">Near 52W low</div>
+      <div class="price-sub">↓ 7% post Q4 FY26 NII miss</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Q4 miss reason</div><div class="mv a">NII below expectations</div></div>
+    <div class="meta-cell"><div class="ml">Asset quality</div><div class="mv g">Improved</div></div>
+    <div class="meta-cell"><div class="ml">Net profit</div><div class="mv g">Higher YoY</div></div>
+    <div class="meta-cell"><div class="ml">Motilal</div><div class="mv g">Top bank pick</div></div>
+  </div>
+  <div class="pills"><span class="pill cyc">Temporary NIM lag</span><span class="pill macro">Rate transmission delay</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">SBI, India's largest bank, fell 7% post Q4 FY26 results — NII growth missed on margin transmission lag, despite improved asset quality and higher net profit. The miss is temporary: rate cut benefits take 2–3 quarters to fully flow through. SBI is the largest direct beneficiary of India's credit growth cycle. With ₹14L Cr+ in deposits and the ability to fund India's infrastructure push, NII will re-accelerate in FY27. Trading near 52-week lows on a temporary NII miss is a clear entry opportunity.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Rate cuts → loan growth acceleration → NII recovery in 2–3 quarters. SBI's GNPA has been improving structurally for 4 years. Below 1.5x book historically cheap.
+    <div class="cat-row"><span class="cat">Loan growth cycle revival</span><span class="cat">Rate cuts → NII recovery</span><span class="cat">Infrastructure credit expansion</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">6–12 months</span>
+    <span class="upside-badge">▲ 20–35% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">17</div>
+      <div class="card-title">
+        <h3>Bajaj Finance</h3>
+        <div><span class="ticker-tag">BAJFINANCE</span><span class="sector-tag">NBFC — consumer lending</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹865–900</div>
+      <div class="price-sub neutral">Underperforming broader market</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Customers</div><div class="mv g">110M+ — India's largest NBFC</div></div>
+    <div class="meta-cell"><div class="ml">Rate cut impact</div><div class="mv g">Largest NBFC beneficiary</div></div>
+    <div class="meta-cell"><div class="ml">Cost relief</div><div class="mv g">₹400–500 Cr/yr per 50bps cut</div></div>
+  </div>
+  <div class="pills"><span class="pill cyc">Consumer lending slowdown</span><span class="pill macro">NIM pressure</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">Bajaj Finance is India's premium consumer NBFC — 110M+ customers, deep credit analytics, and a brand synonymous with EMI financing. The stock has lagged on concerns about slowing consumer loan growth and NIM pressures. But the June 2025 RBI rate cut of 50bps + CRR cut of 100bps directly benefits Bajaj Finance's cost of funds by ~₹400–500 Cr annually — nearly pure profit uplift. Rate-sensitive NBFCs see the biggest earnings leverage from a rate cut cycle.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">50bps rate cut reduces cost of funds → ₹400–500 Cr annual earnings tailwind. As India's credit cycle revives in FY27, loan growth reaccelerates with the highest operating leverage in financials.
+    <div class="cat-row"><span class="cat">Rate cut = direct cost reduction</span><span class="cat">Credit growth revival FY27</span><span class="cat">Consumer durables + real estate pickup</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on med"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Medium</span></div>
+    <span class="tf-badge">9–18 months</span>
+    <span class="upside-badge">▲ 20–35% upside</span>
+  </div>
+</div>
+
+<!-- ── PAINTS & FMCG ────────────────────────────────────────── -->
+<div class="sector-label">Paints, FMCG &amp; Consumer</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">18</div>
+      <div class="card-title">
+        <h3>Asian Paints</h3>
+        <div><span class="ticker-tag">ASIANPAINT</span><span class="sector-tag">Paints — market leader</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹2,050–2,180</div>
+      <div class="price-sub">↓ 32% from 52W high of ₹3,370</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Market share</div><div class="mv g">50%+ decorative</div></div>
+    <div class="meta-cell"><div class="ml">Birla Opus share</div><div class="mv a">~6.5–7% (plateauing)</div></div>
+    <div class="meta-cell"><div class="ml">Motilal target</div><div class="mv g">₹2,800 (+28%)</div></div>
+    <div class="meta-cell"><div class="ml">RONW</div><div class="mv g">83.7% — exceptional</div></div>
+  </div>
+  <div class="pills"><span class="pill comp">Birla Opus entry</span><span class="pill war">Crude spike → input costs</span><span class="pill cyc">Volume growth slowdown</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">Asian Paints has 50%+ of India's decorative paints market — built over decades on distribution, brand trust, and dealer relationships. The stock is down 32% because Birla Opus entered aggressively in 2024–25 and grabbed ~7% market share. The panic: will AP be disrupted like Nokia? The reality: Birla Opus has NOW pivoted strategy — reducing dealer incentives, moving from aggressive growth to reducing losses. Investec reports competitive intensity dropping from 3–4% market share gain to 1.5–2%. Meanwhile crude fall reduces raw material costs (crude derivatives = 50–60% of inputs).</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Birla Opus easing aggression + crude fall = double margin recovery. Volume growth returning 8–10%+ in H1 FY27. Motilal target ₹2,800 (+28%). At 32% below peak with 83.7% RONW, this is classic overshooting.
+    <div class="cat-row"><span class="cat">Birla Opus retreating from aggression</span><span class="cat">Crude fall → raw material relief</span><span class="cat">Volume recovery 8–10% H1 FY27</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">9–18 months</span>
+    <span class="upside-badge">▲ 25–40% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">19</div>
+      <div class="card-title">
+        <h3>Colgate-Palmolive India</h3>
+        <div><span class="ticker-tag">COLPAL</span><span class="sector-tag">FMCG — oral care</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹2,100–2,300</div>
+      <div class="price-sub">↓ 41.7% — massive 1-year correction</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">1Y return</div><div class="mv r">–41.7%</div></div>
+    <div class="meta-cell"><div class="ml">RONW</div><div class="mv g">83.7% — exceptional</div></div>
+    <div class="meta-cell"><div class="ml">Market position</div><div class="mv g">#1 toothpaste India</div></div>
+    <div class="meta-cell"><div class="ml">Valuation</div><div class="mv g">~42x FY27 vs hist 60–70x</div></div>
+  </div>
+  <div class="pills"><span class="pill cyc">Weak urban demand</span><span class="pill comp">New oral care competition</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">Colgate India is down 41.7% in one year — one of the biggest wealth destroyers among Nifty 50 large-caps. Reasons: weak urban demand and heightened competition. But Colgate's 83.7% Return on Net Worth is extraordinary — few businesses anywhere generate this return on capital. Toothpaste has extremely sticky purchasing behavior. Colgate's premiumisation push through science-backed products is gaining traction. At ~42x FY27 earnings (vs historical 60–70x), there is genuine margin of safety.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Urban consumption recovery H2 FY27 + premiumisation volumes improving. Return to 55x earnings multiple = 25–30% upside. Business Standard called it a "great buy" in its beaten-down stock series.
+    <div class="cat-row"><span class="cat">Sticky oral care behavior</span><span class="cat">83.7% RONW — fundamental excellence</span><span class="cat">Urban demand recovery H2 FY27</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on med"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Medium</span></div>
+    <span class="tf-badge">9–18 months</span>
+    <span class="upside-badge">▲ 25–35% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">20</div>
+      <div class="card-title">
+        <h3>Eternal (Zomato)</h3>
+        <div><span class="ticker-tag">ETERNAL</span><span class="sector-tag">New age — food delivery + quick commerce</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹230–300</div>
+      <div class="price-sub">↓ 25%+ from 2025 peak</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Food delivery share</div><div class="mv g">55–58%</div></div>
+    <div class="meta-cell"><div class="ml">Blinkit margin</div><div class="mv g">10.7% per order</div></div>
+    <div class="meta-cell"><div class="ml">HDFC target</div><div class="mv g">₹340 (+47% upside)</div></div>
+    <div class="meta-cell"><div class="ml">Profitability</div><div class="mv g">Thin but profitable</div></div>
+  </div>
+  <div class="pills"><span class="pill comp">Zepto IPO + Swiggy aggression</span><span class="pill cyc">Margin investment phase</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">Eternal is down 25%+ on competition fears — Zepto filing for IPO, Swiggy aggressive. But the market is missing the structural story: Blinkit already generates 10.7% margin per order and has 50%+ quick commerce market share. Food delivery generates 5.6% margins at 55–58% share. India's quick commerce market is growing toward $9.94B by 2029. HDFC Securities upgraded Eternal to Buy with ₹340 target = 47% upside. Blinkit is heading toward becoming the dominant 10-minute delivery platform.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Blinkit EBITDA breakeven in FY27 = massive EPS re-rating event. Zepto IPO will paradoxically validate the sector's scale, potentially re-rating Eternal positively. Gold membership monetisation driving orders.
+    <div class="cat-row"><span class="cat">Blinkit EBITDA breakeven FY27</span><span class="cat">Zomato Gold monetisation</span><span class="cat">Quick commerce TAM $9.9B by 2029</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on med"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Medium</span></div>
+    <span class="tf-badge">9–18 months</span>
+    <span class="upside-badge">▲ 40–50% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">21</div>
+      <div class="card-title">
+        <h3>Hindustan Unilever (HUL)</h3>
+        <div><span class="ticker-tag">HINDUNILVR</span><span class="sector-tag">FMCG — consumer staples</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">Multi-year low range</div>
+      <div class="price-sub neutral">MSCI weight cut + consumption slowdown</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Brands</div><div class="mv g">Surf, Dove, Lux, Lipton</div></div>
+    <div class="meta-cell"><div class="ml">Rural recovery</div><div class="mv g">FY27 monsoon tailwind</div></div>
+    <div class="meta-cell"><div class="ml">Input costs</div><div class="mv g">Crude fall relief</div></div>
+  </div>
+  <div class="pills"><span class="pill cyc">Urban consumption slowdown</span><span class="pill macro">MSCI weight reduction</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">HUL is the bellwether of India's consumer economy. The stock has languished on urban consumption slowdown, high competition from regional brands, and MSCI index rebalancing forcing fund outflows. But HUL has never permanently lost market share in core categories over decades. A good FY27 monsoon = rural income boost = Surf/Rin/Lipton volume recovery. Palm oil and crude-linked input costs fall with any crude normalisation.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Good monsoon + crude fall = HUL's two biggest cost and demand drivers align simultaneously. Rural FMCG spending surges. Historically low valuations relative to 10-year averages.
+    <div class="cat-row"><span class="cat">Good monsoon → rural consumption</span><span class="cat">Crude fall → input relief</span><span class="cat">Urban demand H2 FY27</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on med"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Medium</span></div>
+    <span class="tf-badge">9–18 months</span>
+    <span class="upside-badge">▲ 20–30% upside</span>
+  </div>
+</div>
+
+<!-- ── HOSPITALITY ──────────────────────────────────────────── -->
+<div class="sector-label">Hospitality &amp; Hotels</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">22</div>
+      <div class="card-title">
+        <h3>Indian Hotels (IHCL / Taj)</h3>
+        <div><span class="ticker-tag">INDHOTEL</span><span class="sector-tag">Hospitality — luxury</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹700–780</div>
+      <div class="price-sub">↓ 7% in 3 days post-Pahalgam attack</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Debt</div><div class="mv g">Zero</div></div>
+    <div class="meta-cell"><div class="ml">ROCE</div><div class="mv g">16.44%</div></div>
+    <div class="meta-cell"><div class="ml">J&amp;K exposure</div><div class="mv g">Only 2 mgmt-contract props</div></div>
+    <div class="meta-cell"><div class="ml">Industry CAGR</div><div class="mv g">8.5% to 2027</div></div>
+  </div>
+  <div class="pills"><span class="pill war">Pahalgam attack sentiment</span><span class="pill macro">Iran war international travel</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">IHCL (Taj Hotels) fell 7% in 3 days following the Pahalgam terror attack. ICICI Securities quickly noted IHCL only operates 2 J&K properties under management contracts with minimal P&L impact. Domestic travelers simply shifted to other destinations. Then the Iran war continued depressing the stock via general selling. But IHCL is debt-free, 16.44% ROCE, and India's hotel industry is forecast at 8.5% CAGR through 2027. The attack-related selloff was pure sentiment overshoot — J&K tourism had surged from 665K in 2021 to 3.5M in 2024 and will recover.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">India domestic tourism structurally growing. IHCL's zero-debt structure means any revenue recovery = near-direct EPS uplift. Hotels see massive multiple expansion in recovery cycles.
+    <div class="cat-row"><span class="cat">Domestic tourism normalisation</span><span class="cat">Zero debt = earnings leverage</span><span class="cat">8.5% industry CAGR</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">6–12 months</span>
+    <span class="upside-badge">▲ 25–40% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">23</div>
+      <div class="card-title">
+        <h3>EIH (Oberoi Hotels)</h3>
+        <div><span class="ticker-tag">EIHOTEL</span><span class="sector-tag">Hospitality — ultra luxury</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹350–370</div>
+      <div class="price-sub">Negative 6-month return</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Debt</div><div class="mv g">Zero</div></div>
+    <div class="meta-cell"><div class="ml">ROCE</div><div class="mv g">21% — industry best</div></div>
+    <div class="meta-cell"><div class="ml">ROE</div><div class="mv g">15.58%</div></div>
+  </div>
+  <div class="pills"><span class="pill war">Iran war international travel drop</span><span class="pill war">Pahalgam sentiment</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">EIH runs Oberoi and Trident — India's most prestigious hospitality brands. Zero debt, 21% ROCE, 15.58% ROE. Negative 6-month return because geopolitical jitters have reduced inbound international tourism. But EIH's ultra-luxury domestic clientele is price-inelastic — corporate and HNI Indians continue travelling. The international segment recovers once geopolitics normalise.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Ultra-luxury RevPAR has been setting records in India. International tourism recovery + India's growing HNI population = massive ADR and occupancy uplift for Oberoi properties.
+    <div class="cat-row"><span class="cat">International tourism recovery</span><span class="cat">Ultra-luxury pricing power</span><span class="cat">21% ROCE world-class operator</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on med"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Medium</span></div>
+    <span class="tf-badge">9–18 months</span>
+    <span class="upside-badge">▲ 25–40% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">24</div>
+      <div class="card-title">
+        <h3>Lemon Tree Hotels</h3>
+        <div><span class="ticker-tag">LEMONTREE</span><span class="sector-tag">Hospitality — mid-market</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹120–136</div>
+      <div class="price-sub">↓ 6% post-Pahalgam + war fear</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Segment</div><div class="mv g">Mid-market — fastest growing</div></div>
+    <div class="meta-cell"><div class="ml">J&amp;K exposure</div><div class="mv a">4 management contracts</div></div>
+    <div class="meta-cell"><div class="ml">Network</div><div class="mv g">Deep Tier 2/3 city presence</div></div>
+  </div>
+  <div class="pills"><span class="pill war">Pahalgam attack overshoot</span><span class="pill cyc">Operating leverage play</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">Lemon Tree plunged 6% post-Pahalgam (it has 4 J&K properties — a minor part of portfolio). The mid-market hotel segment is India's fastest growing hospitality segment as domestic travel democratises. Lemon Tree has deep penetration in Tier 2/3 cities, capturing a trend that luxury chains miss. The war-related selloff is misplaced — Lemon Tree's business is 95% domestic, driven by business travel and budget leisure, not international inbound.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Mid-market hotel occupancy at record levels across India. New property additions in Tier 2 cities ramping revenue. Rate cuts reduce debt burden. Strong operating leverage — any RevPAR improvement = outsized profit improvement.
+    <div class="cat-row"><span class="cat">Mid-market India boom</span><span class="cat">Tier 2/3 city expansion</span><span class="cat">Rate cuts → debt relief</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on med"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Medium</span></div>
+    <span class="tf-badge">9–18 months</span>
+    <span class="upside-badge">▲ 30–50% upside</span>
+  </div>
+</div>
+
+<!-- ── INFRASTRUCTURE & REAL ESTATE ───────────────────────── -->
+<div class="sector-label">Infrastructure, Cement &amp; Real Estate</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">25</div>
+      <div class="card-title">
+        <h3>Larsen &amp; Toubro (L&amp;T)</h3>
+        <div><span class="ticker-tag">LT</span><span class="sector-tag">Infrastructure &amp; engineering</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹3,200–3,400</div>
+      <div class="price-sub neutral">Correction from all-time highs</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Order book</div><div class="mv g">₹5L Cr+ — record</div></div>
+    <div class="meta-cell"><div class="ml">Iran rebound</div><div class="mv g">+4% on ceasefire signals</div></div>
+    <div class="meta-cell"><div class="ml">Govt capex</div><div class="mv g">₹10L Cr infra push</div></div>
+  </div>
+  <div class="pills"><span class="pill war">Iran war macro fear</span><span class="pill macro">Risk-off selloff</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">L&T is India's finest engineering and construction conglomerate. When Iran ceasefire talks emerged in March 2026, L&T was among the biggest gainers (+4%) — the market knows L&T is what India's infrastructure push needs. With a record ₹5L Cr+ order book and the government's ₹10L Cr annual infrastructure capex continuing uninterrupted, L&T's revenue visibility extends 3–5 years. The stock corrected on macro fear — but order inflows continue unabated.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Revenue recognition from record order book in FY27–28. Government infrastructure momentum maintaining. Sum-of-parts (construction + financial services + IT arm LTIMindtree) implies significant hidden value.
+    <div class="cat-row"><span class="cat">₹5L Cr order book execution</span><span class="cat">Govt ₹10L Cr capex push</span><span class="cat">Iran ceasefire → risk appetite</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">9–18 months</span>
+    <span class="upside-badge">▲ 20–35% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">26</div>
+      <div class="card-title">
+        <h3>UltraTech Cement</h3>
+        <div><span class="ticker-tag">ULTRACEMCO</span><span class="sector-tag">Cement — market leader</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹9,500–10,000</div>
+      <div class="price-sub">Near 52W low territory</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Iran rebound</div><div class="mv g">+4% on ceasefire signals</div></div>
+    <div class="meta-cell"><div class="ml">Position</div><div class="mv g">Largest Indian cement co.</div></div>
+    <div class="meta-cell"><div class="ml">Energy % of cost</div><div class="mv a">30–35%</div></div>
+  </div>
+  <div class="pills"><span class="pill war">Iran war macro slowdown</span><span class="pill cyc">Adani capacity supply overhang</span><span class="pill cyc">Volume weakness near-term</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">UltraTech jumped +4% on Iran ceasefire signals — showing the market knows exactly what drives it. Cement has been weak due to high fuel costs (crude/coal), Adani's aggressive capacity adding supply overhang fears, and the Iran-induced macro slowdown dampening construction starts. But UltraTech has the balance sheet, distribution, and brand to dominate Indian cement for the next decade. India needs massive cement capacity for its urbanisation and infrastructure goals.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Coal/crude prices falling + housing + govt infrastructure revival = volume and margin double recovery. Energy at 30–35% of cost means every $10/bbl crude fall is hugely meaningful.
+    <div class="cat-row"><span class="cat">India housing + infra demand</span><span class="cat">Coal/fuel cost normalisation</span><span class="cat">Scale advantage vs competition</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on med"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Medium</span></div>
+    <span class="tf-badge">9–18 months</span>
+    <span class="upside-badge">▲ 20–35% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">27</div>
+      <div class="card-title">
+        <h3>DLF</h3>
+        <div><span class="ticker-tag">DLF</span><span class="sector-tag">Real estate — residential + commercial</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹700–780</div>
+      <div class="price-sub neutral">Rate-sensitive correction</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">RBI rate cut</div><div class="mv g">Direct beneficiary</div></div>
+    <div class="meta-cell"><div class="ml">Luxury housing</div><div class="mv g">Record bookings</div></div>
+    <div class="meta-cell"><div class="ml">SEBI RA pick</div><div class="mv g">Flagged as rate-cut winner</div></div>
+  </div>
+  <div class="pills"><span class="pill macro">Rate sensitivity selloff</span><span class="pill war">Iran macro fear</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">DLF is India's largest listed real estate developer. India's luxury housing demand has been extraordinary — DLF luxury projects sell out within hours of launch. The stock corrected on rate fears and Iran war macro selling. But SEBI-registered analysts flagged DLF as a top rate-cut beneficiary — lower home loan rates expand DLF's addressable buyer market. The RBI has already cut 50bps with more potentially coming.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Each 25bps rate cut increases addressable home buyer pool by 8–10%. DLF's luxury pipeline is enormous. As home loans become more affordable, conversion on new launches improves dramatically.
+    <div class="cat-row"><span class="cat">RBI rate cuts → home loan demand</span><span class="cat">Luxury housing record bookings</span><span class="cat">Large land bank unlocking</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">6–12 months</span>
+    <span class="upside-badge">▲ 25–40% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">28</div>
+      <div class="card-title">
+        <h3>Titan Company</h3>
+        <div><span class="ticker-tag">TITAN</span><span class="sector-tag">Luxury consumer — jewellery &amp; watches</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹3,200–3,500</div>
+      <div class="price-sub">↓ then +4.71% on ceasefire signal</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">Tanishq</div><div class="mv g">Dominant jewellery market share</div></div>
+    <div class="meta-cell"><div class="ml">Iran rebound</div><div class="mv g">+4.71% on ceasefire news</div></div>
+    <div class="meta-cell"><div class="ml">Wedding demand</div><div class="mv g">Structurally robust FY27</div></div>
+  </div>
+  <div class="pills"><span class="pill war">Iran war consumer caution</span><span class="pill macro">Macro sentiment drag</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">Titan surged +4.71% when Iran ceasefire signals emerged — proof the market knows Titan is macro-sensitive, not structurally damaged. Tanishq has been systematically gaining share in India's largely unorganised jewellery market through trust, transparency, and hallmarking. Wedding demand is structurally robust. The short-term weakness was geopolitically driven consumer caution. Titan deserves premium multiples for its category dominance — and those multiples will return.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Iran peace = consumer sentiment recovery = jewellery/watch purchases resume. India's strong FY27 wedding season. Gold price stability helps Tanishq margins.
+    <div class="cat-row"><span class="cat">Wedding season FY27 demand</span><span class="cat">Iran ceasefire → consumer confidence</span><span class="cat">Tanishq hallmarking trust moat</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot on"></div><div class="dot"></div></div><span style="font-size:11px;color:#27ae60;font-weight:600">High</span></div>
+    <span class="tf-badge">3–9 months</span>
+    <span class="upside-badge">▲ 20–35% upside</span>
+  </div>
+</div>
+
+<!-- ── SPECIALTY ─────────────────────────────────────────────── -->
+<div class="sector-label">Metals &amp; Pharma</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">29</div>
+      <div class="card-title">
+        <h3>Hindalco Industries</h3>
+        <div><span class="ticker-tag">HINDALCO</span><span class="sector-tag">Metals — aluminium</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹650–700</div>
+      <div class="price-sub neutral">Mixed war signals</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">War rally</div><div class="mv g">+3.4% on geopolitical news</div></div>
+    <div class="meta-cell"><div class="ml">Novelis</div><div class="mv g">World's largest recycled Al</div></div>
+    <div class="meta-cell"><div class="ml">EV tailwind</div><div class="mv g">Aluminium in every EV</div></div>
+  </div>
+  <div class="pills"><span class="pill cyc">Macro recession fears</span><span class="pill macro">China demand uncertainty</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">Hindalco actually outperformed during some Iran war days (+3.4%) because geopolitical tensions tighten commodity supply and push aluminium prices up. The deeper story is Novelis — Hindalco's US subsidiary and the world's largest recycled aluminium producer. Auto manufacturers globally are shifting to aluminium and recycled content for lightweighting. Novelis is perfectly positioned. A potential Novelis US IPO could unlock massive hidden value that the current Hindalco stock price doesn't reflect.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">Potential Novelis US IPO unlocks hidden value. Aluminium demand from EVs and lightweight vehicles is structurally growing. China stimulus programs boost aluminium demand globally.
+    <div class="cat-row"><span class="cat">EV aluminium demand surge</span><span class="cat">Novelis US IPO value unlock</span><span class="cat">China stimulus → aluminium price</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on med"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Medium</span></div>
+    <span class="tf-badge">9–18 months</span>
+    <span class="upside-badge">▲ 25–40% upside</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-top">
+    <div class="card-left">
+      <div class="num">30</div>
+      <div class="card-title">
+        <h3>Sun Pharmaceutical Industries</h3>
+        <div><span class="ticker-tag">SUNPHARMA</span><span class="sector-tag">Pharmaceuticals — specialty drugs</span></div>
+      </div>
+    </div>
+    <div class="price-block">
+      <div class="price-main">~₹1,600–1,750</div>
+      <div class="price-sub neutral">Regulatory + macro pressure</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-cell"><div class="ml">US specialty growth</div><div class="mv g">20%+ CAGR</div></div>
+    <div class="meta-cell"><div class="ml">India domestic</div><div class="mv g">#1 pharma by MR strength</div></div>
+    <div class="meta-cell"><div class="ml">Sector character</div><div class="mv g">Defensive in volatile markets</div></div>
+  </div>
+  <div class="pills"><span class="pill comp">FDA regulatory overhangs</span><span class="pill macro">US drug pricing pressure</span></div>
+  <div class="section-lbl">Hypothesis</div>
+  <div class="hypothesis">Sun Pharma is India's largest pharma and a global specialty drug player. The US specialty portfolio has faced FDA regulatory overhangs and US drug pricing reform pressure. But Sun's specialty drug pipeline (Ilumya, Levulan, Winlevi) is growing 20%+ — and this premium segment carries 60–70% gross margins vs 35% in generics. As the US pipeline matures, earnings quality improves dramatically. Pharma is also a defensive sector that holds up well in geopolitical volatility.</div>
+  <div class="section-lbl">Upside path</div>
+  <div class="upside">US specialty 20%+ growth drives earnings upgrade cycle. India domestic growing 10%+. Any resolution of FDA import alerts = sharp re-rating. Trading at relative discount to 5-year average valuations.
+    <div class="cat-row"><span class="cat">US specialty 20%+ growth</span><span class="cat">India domestic 10% CAGR</span><span class="cat">New specialty approvals</span><span class="cat">Defensive in volatile market</span></div>
+  </div>
+  <div class="card-bottom">
+    <div class="conviction"><span class="conv-lbl">Conviction</span><div class="conv-dots"><div class="dot on"></div><div class="dot on"></div><div class="dot on med"></div><div class="dot"></div><div class="dot"></div></div><span style="font-size:11px;color:#e8a020;font-weight:600">Medium</span></div>
+    <span class="tf-badge">12–18 months</span>
+    <span class="upside-badge">▲ 20–30% upside</span>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<div class="footer">
+  <p>This document is for informational and research purposes only. It does not constitute investment advice, a recommendation to buy or sell any securities, or financial planning guidance.</p>
+  <p>All prices and data are approximate figures based on publicly available information as of June 2026. Markets are volatile. Stocks can fall further. Please consult a SEBI-registered investment advisor before making any investment decisions.</p>
+</div>
+
+</body>
+</html>
